@@ -491,7 +491,7 @@
                         </li>
                         <li class="flex gap-3">
                             <span class="text-emerald-400 font-bold">✓</span>
-                            <span data-i18n-html="arch.pro3"><strong>Dua Lapisan, Sepenuhnya Lokal:</strong> BM25/SQLite FTS5 (presisi istilah hukum) + semantic embedding multibahasa (bahasa alami) — keduanya on-premise, dilebur RRF. Zero Data Egress, selaras UU PDP No. 27/2022.</span>
+                            <span data-i18n-html="arch.pro3"><strong>Dua Lapisan, Sepenuhnya Lokal:</strong> BM25/SQLite FTS5 (presisi istilah hukum) + semantic embedding multibahasa (bahasa alami) — keduanya on-premise, dilebur RRF. Encoder: torch dengan fallback ONNX offline (ekuivalensi 103/103 query tervalidasi). Zero Data Egress, selaras UU PDP No. 27/2022.</span>
                         </li>
                     </ul>
                 </div>
@@ -873,7 +873,7 @@
                 "arch.con3": "<strong>Cloud Data Leakage:</strong> Sends confidential documents and business data to external public AI APIs.",
                 "arch.pro1": "<strong>Multi-Hop Reasoning:</strong> Precise, deterministic navigation across articles of Customs Law 17/2006, PMK 155/2022, and PMK 4/2025 — never a guess.",
                 "arch.pro2": "<strong>Verifiable Audit Trail:</strong> Every output is tied to an article &amp; official source (JDIH BPK/Kemenkeu) — the system refuses to answer rather than fabricate a citation.",
-                "arch.pro3": "<strong>Two Layers, Fully Local:</strong> BM25/SQLite FTS5 (legal-term precision) + multilingual semantic embedding (natural language) — both on-premise, fused with RRF. Zero Data Egress, aligned with PDP Law No. 27/2022.",
+                "arch.pro3": "<strong>Two Layers, Fully Local:</strong> BM25/SQLite FTS5 (legal-term precision) + multilingual semantic embedding (natural language) — both on-premise, fused with RRF. Encoder: torch with offline ONNX fallback (103/103-query equivalence validated). Zero Data Egress, aligned with PDP Law No. 27/2022.",
                 "pricing.t3name": "B2B Notaries & Law Firms",
                 "pricing.t3period": "/ month",
                 "pricing.t3desc": "For notary offices, law firms & consultants serving many SME clients at once.",
