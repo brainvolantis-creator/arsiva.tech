@@ -133,7 +133,7 @@
 <section id="tingkat">
   <div class="wrap">
     <h2 data-i18n="tng.h2">Lima tingkat. Satu benang merah: memo terverifikasi.</h2>
-    <p class="lead" data-i18n="tng.lead">Format kelas: video pendek 7–12 menit per konsep, dipecah dalam modul 30–45 menit. Bisa diambil per tingkat; setiap tingkat punya output yang jelas. Status kurikulum: snapshot Oktober 2026.</p>
+    <p class="lead" data-i18n="tng.lead">Format kelas: segmen video pendek per konsep (Basic: 16 segmen × 4–5 menit, modul ±15 menit). Bisa diambil per tingkat; setiap tingkat punya output yang jelas. Status kurikulum: snapshot Oktober 2026.</p>
     <div class="grid3">
 
       <div class="card lvl">
@@ -146,7 +146,7 @@
           <li data-i18n="bsl.m4">B4 Uang digital &amp; siapa menjaganya</li>
           <li data-i18n="bsl.m5">B5 Radar informasimu sendiri</li>
         </ul>
-        <p data-i18n="bsl.meta">±75 menit · tanpa prasyarat · output: peta bidang + kebiasaan verifikasi.</p>
+        <p data-i18n="bsl.meta">±75 menit video (16 segmen pendek, maks. 6 menit) · ±2,5 jam belajar · tanpa prasyarat · gerbang: kuis 10 soal (minimal 70%) + 1 kartu klaim terverifikasi · output: kartu klaim + peta bidang + kebiasaan verifikasi.</p>
         <div class="harga" data-i18n="bsl.price">Gratis — cukup daftar.</div>
         <p><button class="btn" style="font-size:13.5px;padding:8px 16px" data-track data-i18n="bsl.cta" type="button" onclick="openEnrollModal()">Ambil Basic</button></p>
       </div>
@@ -247,7 +247,7 @@
     <h2 data-i18n="faq.h2">Pertanyaan yang sering masuk</h2>
     <details><summary data-i18n="faq.q1">Saya belum semester akhir / bukan mahasiswa hukum, bisa ikut?</summary><p data-i18n="faq.a1">Bisa. Basic dirancang untuk semua kalangan. Untuk tingkat berbayar, mahasiswa S1 Hukum semester 6–7 adalah audiens utama, tetapi fresh graduate, mahasiswa lintas minat, dan praktisi muda menjadi peserta yang sama seriusnya — jalur Profesional justru dirancang untuk praktisi.</p></details>
     <details><summary data-i18n="faq.q2">Kenapa videonya pendek-pendek, bukan kuliah 60 menit?</summary><p data-i18n="faq.a2">Karena cara kerja firma juga begitu: satu masalah, satu keluaran, satu keputusan. Retensi belajar naik, dan setiap konsep bisa kami update cepat ketika regulasi bergerak tanpa merekam ulang seluruh kelas.</p></details>
-    <details><summary data-i18n="faq.q3">Ada sertifikatnya?</summary><p data-i18n="faq.a3">Ada, untuk tingkat berbayar. Sejak awal konsepnya kami buat "sertifikat terverifikasi": tiap sertifikat bernomor seri dan statusnya dapat dicek publik — cara kami mempraktikan prinsip auditabilitas pada produk pendidikan kami sendiri. Halaman pengecekannya menyusul.</p></details>
+    <details><summary data-i18n="faq.q3">Ada sertifikatnya?</summary><p data-i18n="faq.a3">Ada, di semua tingkat — termasuk Basic (gratis). Konsepnya "sertifikat terverifikasi": tiap sertifikat bernomor seri dan statusnya dapat dicek publik (halaman pengecekan menyusul) — cara kami mempraktikan prinsip auditabilitas pada produk pendidikan kami sendiri. Catatan: ini sertifikat penyelesaian, bukan sertifikat kompetensi BNSP.</p></details>
     <details><summary data-i18n="faq.q4">Bagaimana kebijakan refund?</summary><p data-i18n="faq.a4">Ringkas: refund penuh dalam 7 hari sejak pembelian selama progres aksesmu belum melewati 25% materi, tanpa perlu alasan panjang. Ketentuan lengkap (dan jujur) ada di Syarat &amp; Ketentuan — sebagai firma hukum: apa yang kami tulis di dokumen, itu yang kami jalankan.</p></details>
     <details><summary data-i18n="faq.q5">Data saya diapakan?</summary><p data-i18n="faq.a5">Kami hanya menyimpan yang dibutuhkan untuk administrasi kelas (nama, kontak, status pembayaran) sesuai UU Pelindungan Data Pribadi, tidak menjual atau membagikan, dan menghapus atas permintaan wajar. Ringkasan di bawah; kebijakan privasi lengkap menyusul tertaut di sini.</p></details>
   </div>
@@ -339,7 +339,7 @@ const translations = { en: {
 "kul.c3t": "Portfolio, not just a certificate",
 "kul.c3d": "Leveling up = adding real documents: memos, design briefs, compliance packages, even simulated case files — material you can send when applying for jobs.",
 "tng.h2": "Five levels. One thread: the verified memo.",
-"tng.lead": "Course format: short 7–12 minute videos per concept, grouped into 30–45 minute modules. Take it level by level; every level has a clear output. Curriculum status: October 2026 snapshot.",
+"tng.lead": "Course format: short per-concept video segments (Basic: 16 segments × 4–5 minutes, modules ±15 minutes). Take it level by level; every level has a clear output. Curriculum status: October 2026 snapshot.",
 "bsl.tag": "BASIC · FREE",
 "bsl.title": "Digital-Era Legal Insight",
 "bsl.m1": "B1 Law & technology are inseparable",
@@ -347,7 +347,7 @@ const translations = { en: {
 "bsl.m3": "B3 From e-contracts to digital courtrooms",
 "bsl.m4": "B4 Digital money & who protects it",
 "bsl.m5": "B5 Your own information radar",
-"bsl.meta": "±75 minutes · no prerequisites · output: domain map + verification habits.",
+"bsl.meta": "±75 minutes of video (16 short segments, max 6 min) · ±2.5 h of study · no prerequisites · gate: 10-question quiz (min. 70%) + 1 verified claim card · output: claim cards + domain map + verification habits.",
 "bsl.price": "Free — just sign up.",
 "bsl.cta": "Get Basic",
 "itg.tag": "INTERMEDIATE · CORE",
@@ -405,7 +405,7 @@ const translations = { en: {
 "faq.q2": "Why are the videos short, not 60-minute lectures?",
 "faq.a2": "Because a firm works the same way: one issue, one output, one decision. Learning retention goes up, and we can update any concept quickly when regulation moves — without re-recording the whole class.",
 "faq.q3": "Is there a certificate?",
-"faq.a3": "Yes, for the paid levels. From the start the concept is a \"verified certificate\": each one carries a serial number and its status is publicly checkable — us practicing the auditability principle on our own education product. The verification page follows.",
+"faq.a3": "Yes, at every level — including Basic (free). The concept is a \"verified certificate\": each one carries a serial number and its status is publicly checkable (the verification page follows) — us practicing the auditability principle on our own education product. Note: this is a completion certificate, not a BNSP competency certificate.",
 "faq.q4": "What's the refund policy?",
 "faq.a4": "In short: a full refund within 7 days of purchase as long as your access progress hasn't passed 25% of the material, no long explanation needed. The full (and honest) terms are in the Terms & Conditions — as a law firm: what we write in the documents is what we run.",
 "faq.q5": "What happens to my data?",
