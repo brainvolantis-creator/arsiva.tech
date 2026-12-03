@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Halaman uji submit — Arsiva.tech</title>
+<meta name="description" content="Halaman uji internal: simulasi form kiriman 20 tautan, jeda 3 detik, dan deteksi duplikat. Bukan bagian dari layanan.">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#162441; --navy-2:#111B34; --gold:#C4992B; --gold-soft:#F3E7C4;
+    --ink:#1A2130; --muted:#5C6675; --line:#E2E6EE; --bg:#F6F7FA; --card:#FFFFFF;
+    --ok:#17714a; --ok-bg:#E6F2EC; --err:#a32424; --err-bg:#FBEAEA; --warn:#8a5a12; --warn-bg:#FBF0DC;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:15px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+  a{color:inherit}
+  .pita{background:linear-gradient(120deg,var(--navy-2),var(--navy));color:#fff;padding:14px 0}
+  .pita .dalam{max-width:920px;margin:0 auto;padding:0 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .merek{font-weight:800;letter-spacing:-.01em;font-size:18px}
+  .merek span{color:var(--gold)}
+  .tanda{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:none;
+         background:rgba(196,153,43,.16);border:1px solid rgba(196,153,43,.5);color:#F3E7C4;
+         padding:3px 9px;border-radius:999px}
+  .pita a.kembali{margin-left:auto;font-size:13px;color:#C9D2E3;text-decoration:none}
+  .pita a.kembali:hover{color:#fff}
+  main{max-width:920px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-size:26px;line-height:1.25;margin:0 0 6px;letter-spacing:-.02em}
+  .lede{color:var(--muted);margin:0 0 22px;max-width:70ch}
+  .peringatan{background:var(--warn-bg);border:1px solid #E9D3A8;color:var(--warn);
+              padding:12px 14px;border-radius:10px;font-size:13.5px;margin:0 0 22px}
+  .grid{display:grid;gap:18px}
+  .kartu{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .kartu h2{font-size:15px;margin:0 0 12px;letter-spacing:-.01em}
+  .baris{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  label{font-size:12.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px}
+  textarea{width:100%;min-height:250px;resize:vertical;padding:12px 14px;border:1px solid var(--line);
+           border-radius:10px;font:13px/1.7 "Fira Code",ui-monospace,monospace;color:var(--ink);background:#FCFCFD}
+  textarea:focus,select:focus,input:focus{outline:2px solid rgba(196,153,43,.45);outline-offset:1px}
+  select,input[type=text],input[type=number]{padding:8px 10px;border:1px solid var(--line);border-radius:8px;
+           font:inherit;font-size:13.5px;background:#fff;color:inherit}
+  button{font:inherit;font-size:13.5px;font-weight:600;border-radius:9px;padding:9px 16px;cursor:pointer;border:1px solid transparent}
+  .utama{background:var(--navy);color:#fff}
+  .utama:hover{background:#1D3057}
+  .sekunder{background:#fff;border-color:var(--line);color:var(--ink)}
+  .sekunder:hover{border-color:#C9D0DD}
+  .hitung{font:12.5px "Fira Code",monospace;color:var(--muted)}
+  .hitung.bahaya{color:var(--err);font-weight:600}
+  #hasil{display:none;margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#FBFCFE}
+  .pil{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+  .pil.ok{background:var(--ok-bg);color:var(--ok);border:1px solid #B9DCCB}
+  .pil.err{background:var(--err-bg);color:var(--err);border:1px solid #EFC4C4}
+  .pil.warn{background:var(--warn-bg);color:var(--warn);border:1px solid #E9D3A8}
+  .angka{font:600 15px "Fira Code",monospace}
+  ul.ditolak{margin:8px 0 0;padding-left:18px;font:12.5px/1.6 "Fira Code",monospace;color:var(--err)}
+  pre{background:var(--navy-2);color:#E7ECF6;padding:12px 14px;border-radius:10px;overflow:auto;
+      font:12px/1.6 "Fira Code",monospace;margin:10px 0 0}
+  details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+  summary{cursor:pointer;font-size:13.5px;font-weight:600}
+  .kontrol{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;letter-spacing:.03em;color:var(--muted);font-weight:600}
+  td.mono{font-family:"Fira Code",monospace;font-size:12px}
+  .kosong{color:var(--muted);font-size:13px}
+  .kaki{max-width:920px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12.5px}
+  @media(max-width:640px){h1{font-size:22px} .pita a.kembali{margin-left:0}}
+</style>
+</head>
+<body>
+
+<div class="pita">
+  <div class="dalam">
+    <div class="merek">Arsiva<span>.tech</span></div>
+    <div class="tanda">Halaman uji · noindex</div>
+    <a class="kembali" href="https://arsiva.tech/">← arsiva.tech</a>
+  </div>
+</div>
+
+<main>
+  <h1>Simulasi form kiriman</h1>
+  <p class="lede">
+    Halaman ini meniru perilaku form kiriman 20 tautan: batas baris, jeda 3 detik, deteksi tautan
+    yang sudah diklaim, sesi kedaluwarsa, dan galat server. Dipakai untuk latihan, bukan layanan.
+  </p>
+
+  <p class="peringatan">
+    <strong>Bukan bagian dari layanan Arsiva.</strong> Tidak ada data yang dikirim ke server — semua
+    status disimpan di <code>localStorage</code> peramban ini. Jangan memakai URL klien atau data
+    pribadi di halaman uji.
+  </p>
+
+  <div class="grid">
+    <section class="kartu">
+      <h2>Kiriman</h2>
+      <label for="tautan">Tautan — satu per baris, maksimum 20</label>
+      <textarea id="tautan" spellcheck="false" placeholder="https://contoh-a.example.com&#10;https://contoh-b.example.com"></textarea>
+
+      <div class="baris" style="margin-top:12px;justify-content:space-between">
+        <div class="baris">
+          <div>
+            <label for="akun">Akun</label>
+            <select id="akun">
+              <option>A1</option><option>A2</option><option>A3</option><option>manual</option>
+            </select>
+          </div>
+          <div>
+            <label for="batch">ID batch (opsional)</label>
+            <input id="batch" type="text" placeholder="batch_0001" style="width:150px">
+          </div>
+        </div>
+        <div class="hitung" id="hitung">0 / 20 baris</div>
+      </div>
+
+      <div class="baris" style="margin-top:14px">
+        <button class="utama" id="kirim" type="button">Kirim</button>
+        <button class="sekunder" id="contoh" type="button">Isi 20 contoh</button>
+        <button class="sekunder" id="bersih" type="button">Kosongkan</button>
+      </div>
+
+      <div id="hasil" aria-live="polite"></div>
+    </section>
+
+    <section class="kartu">
+      <h2>Riwayat kiriman</h2>
+      <div id="riwayat"><p class="kosong">Belum ada kiriman.</p></div>
+      <div class="baris" style="margin-top:12px">
+        <button class="sekunder" id="ekspor" type="button">Ekspor log (JSON)</button>
+        <button class="sekunder" id="reset" type="button">Reset klaim &amp; log</button>
+      </div>
+
+      <details>
+        <summary>Panel kontrol (untuk latihan kegagalan)</summary>
+        <div class="kontrol">
+          <div>
+            <label for="jeda">Jeda minimum (detik)</label>
+            <input id="jeda" type="number" min="0" max="10" step="0.5" value="3">
+          </div>
+          <div>
+            <label for="mode">Bila ada duplikat</label>
+            <select id="mode">
+              <option value="total">Tolak seluruh kiriman</option>
+              <option value="baris">Terima yang baru saja</option>
+            </select>
+          </div>
+          <div>
+            <label for="galat">Galat berikutnya</label>
+            <select id="galat">
+              <option value="0">Tidak ada</option>
+              <option value="500">500 (server)</option>
+              <option value="401">401 (sesi habis)</option>
+            </select>
+          </div>
+          <div>
+            <label for="galat_n">Jumlah kiriman gagal</label>
+            <input id="galat_n" type="number" min="0" max="5" step="1" value="0">
+          </div>
+        </div>
+        <p class="kosong" style="margin:10px 0 0">
+          Nilai ini hanya berlaku di peramban ini. Untuk latihan otomatis, panggil
+          <code>window.__uji.kontrol({...})</code>.
+        </p>
+      </details>
+    </section>
+  </div>
+</main>
+
+<div class="kaki">
+  <p>Halaman uji internal · tidak diindeks · status disimpan lokal.<br>
+  Arsiva Technology — <a href="https://arsiva.tech/privacy.html">Privacy Policy &amp; Terms</a>.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var KUNCI = "arsiva_testonly_v1";
+  var BATAS_BARIS = 20;
+  var BATAS_PANJANG = 300;
+  var SKEMA = /^https?:\/\//i;
+  var IP = /^\d{1,3}(\.\d{1,3}){3}$/;
+  var HOST = /^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+  var TERLARANG = /[\s<>"'`\\^{}|]/;
+
+  var state = muat();
+  var el = function (id) { return document.getElementById(id); };
+
+  function muat() {
+    var kosong = { klaim: {}, log: [], terakhir: {}, kontrol: { jeda: 3, mode: "total", galat: 0, galat_n: 0 } };
+    try {
+      var mentah = localStorage.getItem(KUNCI);
+      if (!mentah) return kosong;
+      var isi = JSON.parse(mentah);
+      return {
+        klaim: isi.klaim || {},
+        log: Array.isArray(isi.log) ? isi.log : [],
+        terakhir: isi.terakhir || {},
+        kontrol: Object.assign(kosong.kontrol, isi.kontrol || {})
+      };
+    } catch (e) { return kosong; }
+  }
+
+  function simpan() {
+    try { localStorage.setItem(KUNCI, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function normalisasi(t) {
+    var u = String(t).trim();
+    var tanpaSkema = u.replace(/^https?:\/\//i, "");
+    var potong = tanpaSkema.split("#")[0].split("?")[0];
+    var garis = potong.indexOf("/");
+    var host = (garis === -1 ? potong : potong.slice(0, garis)).toLowerCase();
+    var path = garis === -1 ? "" : potong.slice(garis);
+    if (host.indexOf("www.") === 0) host = host.slice(4);
+    path = path.replace(/\/{2,}/g, "/").replace(/\/+$/, "");
+    return host + path;
+  }
+
+  function periksa(t) {
+    if (!t) return "baris kosong";
+    if (t !== t.trim()) return "spasi di awal/akhir";
+    if (t.length > BATAS_PANJANG) return "panjang " + t.length + " > " + BATAS_PANJANG;
+    if (!SKEMA.test(t)) return "skema bukan http/https";
+    if (TERLARANG.test(t)) return "karakter terlarang";
+    var tanpaSkema = t.replace(/^https?:\/\//i, "");
+    var netloc = tanpaSkema.split("/")[0];
+    if (netloc.indexOf("@") !== -1) return "ada userinfo (@)";
+    if (netloc.indexOf("]") === -1 && netloc.indexOf(":") !== -1) return "ada port";
+    var host = netloc.split(":")[0].toLowerCase();
+    if (!host) return "host kosong";
+    if (host === "localhost" || /\.localhost$/.test(host)) return "localhost";
+    if (IP.test(host)) return "alamat IP";
+    if (host.indexOf("_") !== -1) return "garis bawah pada host";
+    if (!HOST.test(host)) return "host tidak sah";
+    return null;
+  }
+
+  function sekarang() { return new Date().toISOString(); }
+
+  function catat(entri) {
+    state.log.unshift(entri);
+    if (state.log.length > 200) state.log.length = 200;
+    simpan();
+    renderRiwayat();
+  }
+
+  function kirim(daftar, akun, batch) {
+    akun = akun || "manual";
+    batch = batch || "";
+    var tautan = (daftar || []).map(function (x) { return String(x).trim(); }).filter(Boolean);
+    var k = state.kontrol;
+    var hasil;
+
+    if (!tautan.length) return selesai({ kode: 422, status: "gagal", diterima: 0, alasan: "tidak ada baris" });
+    if (tautan.length > BATAS_BARIS) {
+      return selesai({ kode: 422, status: "gagal", diterima: 0, alasan: "jumlah baris " + tautan.length + " > " + BATAS_BARIS });
+    }
+
+    var pelanggaran = [];
+    tautan.forEach(function (t, i) {
+      var sebab = periksa(t);
+      if (sebab) pelanggaran.push({ baris: i + 1, tautan: t, alasan: sebab });
+    });
+    if (pelanggaran.length) {
+      return selesai({ kode: 422, status: "gagal", diterima: 0, ditolak: pelanggaran, alasan: "bentuk tautan tidak sah" });
+    }
+
+    if (k.galat_n > 0) {
+      k.galat_n -= 1;
+      simpan();
+      renderKontrol();
+      var kode = Number(k.galat) || 500;
+      var sebabGalat = kode === 401 ? "sesi kedaluwarsa" : "galat server buatan";
+      return selesai({ kode: kode, status: "gagal", diterima: 0, alasan: sebabGalat });
+    }
+
+    var tadi = state.terakhir[akun] || 0;
+    var jarak = (Date.now() - tadi) / 1000;
+    if (tadi && jarak < Number(k.jeda)) {
+      return selesai({
+        kode: 429, status: "gagal", diterima: 0,
+        alasan: "terlalu cepat: " + jarak.toFixed(2) + " s sejak kiriman terakhir (minimum " + k.jeda + " s)"
+      });
+    }
+    state.terakhir[akun] = Date.now();
+
+    var sudah = [];
+    tautan.forEach(function (t, i) {
+      var kunci = normalisasi(t);
+      if (Object.prototype.hasOwnProperty.call(state.klaim, kunci)) {
+        sudah.push({ baris: i + 1, tautan: t, alasan: "sudah diklaim (" + state.klaim[kunci] + ")" });
+      }
+    });
+
+    if (sudah.length && k.mode === "total") {
+      return selesai({
+        kode: 409, status: "duplikat", diterima: 0, ditolak: sudah,
+        alasan: "kiriman ditolak total karena ada tautan sudah diklaim"
+      });
+    }
+
+    var diterima = 0;
+    tautan.forEach(function (t, i) {
+      if (sudah.some(function (d) { return d.baris === i + 1; })) return;
+      state.klaim[normalisasi(t)] = batch || akun;
+      diterima += 1;
+    });
+
+    var status = diterima === tautan.length ? "ok" : (diterima === 0 ? "duplikat" : "sebagian");
+    return selesai({
+      kode: 200, status: status, diterima: diterima, ditolak: sudah,
+      alasan: sudah.length ? sudah.length + " baris sudah diklaim" : ""
+    });
+
+    function selesai(r) {
+      r.ts = sekarang();
+      r.akun = akun;
+      r.batch = batch;
+      r.jumlah = tautan.length;
+      catat({ ts: r.ts, akun: akun, batch: batch, jumlah: tautan.length, diterima: r.diterima, kode: r.kode, status: r.status, alasan: r.alasan });
+      renderHasil(r);
+      return r;
+    }
+  }
+
+  function renderHasil(r) {
+    var kotak = el("hasil");
+    kotak.style.display = "block";
+    var kelas = r.status === "ok" ? "ok" : (r.status === "duplikat" ? "warn" : "err");
+    var judul = { ok: "Diterima", duplikat: "Duplikat", sebagian: "Diterima sebagian", gagal: "Gagal" }[r.status] || r.status;
+    var html = '<span class="pil ' + kelas + '">' + judul + "</span>";
+    html += '<div><span class="angka">' + r.diterima + "/" + r.jumlah + "</span> tautan diterima · kode " + r.kode + "</div>";
+    if (r.alasan) html += "<div style=\"color:var(--muted);font-size:13px;margin-top:4px\">" + r.alasan + "</div>";
+    if (r.ditolak && r.ditolak.length) {
+      html += '<ul class="ditolak">';
+      r.ditolak.slice(0, 10).forEach(function (d) {
+        html += "<li>baris " + d.baris + ": " + d.tautan + " — " + d.alasan + "</li>";
+      });
+      html += "</ul>";
+    }
+    kotak.innerHTML = html;
+  }
+
+  function renderRiwayat() {
+    var wadah = el("riwayat");
+    if (!state.log.length) {
+      wadah.innerHTML = '<p class="kosong">Belum ada kiriman.</p>';
+      return;
+    }
+    var html = "<table><thead><tr><th>Waktu</th><th>Akun</th><th>Batch</th><th>Diterima</th><th>Status</th></tr></thead><tbody>";
+    state.log.slice(0, 15).forEach(function (e) {
+      html += "<tr><td class=\"mono\">" + e.ts.replace("T", " ").slice(0, 19) + "</td><td>" + e.akun + "</td><td class=\"mono\">" +
+        (e.batch || "—") + "</td><td class=\"mono\">" + e.diterima + "/" + e.jumlah + "</td><td>" + e.status + " (" + e.kode + ")</td></tr>";
+    });
+    html += "</tbody></table>";
+    wadah.innerHTML = html;
+  }
+
+  function renderKontrol() {
+    el("jeda").value = state.kontrol.jeda;
+    el("mode").value = state.kontrol.mode;
+    el("galat").value = state.kontrol.galat;
+    el("galat_n").value = state.kontrol.galat_n;
+  }
+
+  function hitungBaris() {
+    var n = el("tautan").value.split("\n").filter(function (x) { return x.trim(); }).length;
+    var h = el("hitung");
+    h.textContent = n + " / " + BATAS_BARIS + " baris";
+    h.className = "hitung" + (n > BATAS_BARIS ? " bahaya" : "");
+  }
+
+  el("tautan").addEventListener("input", hitungBaris);
+
+  el("kirim").addEventListener("click", function () {
+    var daftar = el("tautan").value.split("\n");
+    kirim(daftar, el("akun").value, el("batch").value.trim());
+  });
+
+  el("contoh").addEventListener("click", function () {
+    var baris = [];
+    for (var i = 1; i <= BATAS_BARIS; i++) baris.push("https://contoh-" + (i < 10 ? "0" + i : i) + ".example.com");
+    el("tautan").value = baris.join("\n");
+    hitungBaris();
+  });
+
+  el("bersih").addEventListener("click", function () {
+    el("tautan").value = "";
+    hitungBaris();
+    el("hasil").style.display = "none";
+  });
+
+  el("ekspor").addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify({ diekspor: sekarang(), log: state.log, klaim: Object.keys(state.klaim).length }, null, 2)],
+      { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "testonly-log-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  el("reset").addEventListener("click", function () {
+    state = { klaim: {}, log: [], terakhir: {}, kontrol: { jeda: 3, mode: "total", galat: 0, galat_n: 0 } };
+    simpan();
+    renderRiwayat();
+    renderKontrol();
+    el("hasil").style.display = "none";
+  });
+
+  ["jeda", "mode", "galat", "galat_n"].forEach(function (id) {
+    el(id).addEventListener("change", function () {
+      if (id === "jeda") state.kontrol.jeda = Number(el(id).value) || 0;
+      else if (id === "mode") state.kontrol.mode = el(id).value;
+      else if (id === "galat") state.kontrol.galat = Number(el(id).value) || 0;
+      else state.kontrol.galat_n = Number(el(id).value) || 0;
+      simpan();
+    });
+  });
+
+  window.__uji = {
+    kirim: function (daftar, akun, batch) { return kirim(daftar, akun, batch); },
+    kontrol: function (o) { Object.assign(state.kontrol, o || {}); simpan(); renderKontrol(); return state.kontrol; },
+    log: function () { return state.log.slice(); },
+    klaim: function () { return Object.keys(state.klaim).length; },
+    reset: function () { el("reset").click(); }
+  };
+
+  renderRiwayat();
+  renderKontrol();
+  hitungBaris();
+})();
+</script>
+</body>
+</html>
